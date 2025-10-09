@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  .row.banner
+    .col-12
+      h1= title
+      small &nbsp;Find places to work with wifi near you!
+
+  .row
+    .col-12.col-md-8
+      each location in locations
+        .card.mb-3
+          .card-block
+            h4
+              a(href=`/location/${location.id}`)= location.name
+              small &nbsp;
+                - for (var i = 0; i < location.rating; i++)
+                  i.fas.fa-star
+                - for (var i = location.rating; i < 5; i++)
+                  i.far.fa-star
+              span.badge.badge-pill.badge-default.float-right 100m
+            p.address= location.address
+            p.facilities
+              each facility in location.facilities
+                span.badge.badge-warning= facility
+
+    .col-12.col-md-4
+      p.lead Looking for wifi and a seat? MoodyO helps you find places to work when out and about. Perhaps with coffee, cake or a pint? Let MoodyO help you find the place you're looking for.

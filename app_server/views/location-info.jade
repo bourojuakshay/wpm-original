@@ -1,0 +1,61 @@
+extends layout
+block content
+    .row.banner
+        .col-12
+            h1= location.name
+    .row
+        .col-12.col-lg-9
+            .row
+                .col-12.col-md-6
+                    p.rating
+                        - for (var i = 1; i <= 5; i++)
+                            if i <= location.rating
+                                i.fas.fa-star
+                            else
+                                i.far.fa-star
+                    p= location.address
+                    .card.card-primary
+                        .card-block
+                            h2.card-title Opening hours
+                            each time in location.openingTimes
+                                p.card-text #{time.days} : #{time.hours}
+                    .card.card-primary
+                        .card-block
+                            h2.card-title Facilities
+                            each facility in location.facilities
+                                span.badge.badge-warning
+                                    i.fa.fa-check
+                                    | &nbsp;#{facility}
+                                | &nbsp;
+                .col-12.col-md-6.location-map
+                    .card.card-primary
+                        .card-block
+                            h2.card-title Location map
+                              img.img-fluid.rounded(
+    src="https://maps.geoapify.com/v1/staticmap?style=osm-bright-smooth&width=600&height=400&center=lonlat%3A-122.29009844646316%2C47.54607447032754&zoom=14.3497&marker=lonlat%3A-122.29188334609739%2C47.54403990655936%3Btype%3Aawesome%3Bcolor%3A%23bb3f73%3Bsize%3Ax-large%3Bicon%3Apaw%7Clonlat%3A-122.29282631194182%2C47.549609195001494%3Btype%3Amaterial%3Bcolor%3A%234c905a%3Bicon%3Atree%3Bicontype%3Aawesome%7Clonlat%3A-122.28726954893025%2C47.541766557545884%3Btype%3Amaterial%3Bcolor%3A%234c905a%3Bicon%3Atree%3Bicontype%3Aawesome&apiKey=83c446cad69a42f280e706e11830cfed"
+)
+
+        .col-12
+
+            .card.card-primary.review-card
+                .card-block
+                    a.btn.btn-primary.float-right(href=`/location/${location.id}/review/new`) Add review
+                    h2.card-title Customer reviews
+                    each review in location.reviews
+                        .row.review
+                            .col-12.no-gutters.review-header
+                                span.rating
+                                    - for (var i = 1; i <= 5; i++)
+                                        if i <= review.rating
+                                            i.fas.fa-star
+                                        else
+                                            i.far.fa-star
+                                span.reviewAuthor #{review.author}
+                                small.reviewTimestamp #{review.timestamp}
+                            .col-12
+                                p= review.reviewText
+        .col-12.col-lg-3
+            p.lead
+                | #{location.name} is on MoodyO because it has accessible wifi and space to sit down with your laptop and get some work done.
+            p
+                | If you've been and you like it - or if you don't - please leave a review to help other people just like you.

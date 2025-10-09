@@ -1,9 +1,17 @@
-var express = require('express');
-var router = express.Router();
+const express = require('express');
+const router = express.Router();
+const ctrlLocations = require('../controllers/locations');
+const ctrlOthers = require('../controllers/others');
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Wpm Project' });
-});
+/* Locations pages */
+router.get('/', ctrlLocations.homelist);
+router.get('/location/:id', ctrlLocations.locationInfo); // dynamic route for store details
+router.get('/location/:id/review/new', ctrlLocations.addReview); // dynamic route for adding review
+router.post('/location/:id/review', ctrlLocations.doAddReview);
+
+router.get('/others', ctrlOthers.others);
+
+/* Other pages */
+router.get('/about', ctrlOthers.about);
 
 module.exports = router;
